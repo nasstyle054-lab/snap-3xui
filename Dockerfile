@@ -3,6 +3,7 @@ FROM ubuntu:22.04
 ENV DEBIAN_FRONTEND=noninteractive
 ENV TZ=Asia/Colombo
 
+# 1. පද්ධතිය යාවත්කාලීන කර අවශ්‍ය මූලික පැකේජ ස්ථාපනය කිරීම
 RUN apt-get update && apt-get install -y \
     curl \
     sudo \
@@ -12,12 +13,15 @@ RUN apt-get update && apt-get install -y \
 
 RUN ln -fs /usr/share/zoneinfo/$TZ /etc/localtime && echo $TZ > /etc/timezone
 
+# 2. 3X-UI පැනලය නිල වශයෙන් බාගත කර ස්ථාපනය කිරීම
 RUN wget https://raw.githubusercontent.com/FranzKafkaYu/x-ui/master/install.sh && \
     chmod +x install.sh && \
     ./install.sh
 
+# SnapDeploy හෝ Render සඳහා Standard Port එක විවෘත කිරීම
 EXPOSE 10000
 
+# 3. සර්වර් එක On වෙද්දීම Dashboard එකේ දෙන දත්ත (Env Vars) කියවා පැනලය සකසන කොටස
 CMD /usr/local/x-ui/x-ui start && \
     sleep 3 && \
     XUI_PORT=${PORT:-10000} && \
